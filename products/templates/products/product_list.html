@@ -1,0 +1,43 @@
+{% extends 'products/base.html' %}
+
+{% block title %}All Products{% endblock %}
+
+{% block content %}
+    {# Outer loop through each category #}
+    {% for category in categories %}
+        <div class="category-section">
+            <h2 class="category-title">{{ category.name }}</h2>
+            <hr class="category-divider">
+            <div class="product-grid">
+                {# Corrected loop to use 'category.products.all' to match the related_name #}
+                {% for product in category.products.all %}
+                    <div class="product-card">
+                        <a href="{% url 'product_detail' pk=product.pk %}">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            {% endif %}
+                            <h3>{{ product.name }}</h3>
+                            <p class="price">${{ product.price }}</p>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% empty %}
+        <p>No products have been added yet. Please add some in the admin panel.</p>
+    {% endfor %}
+
+    <style>
+        .category-section { margin-bottom: 40px; }
+        .category-title { font-size: 2em; color: #34495e; margin-bottom: 10px; }
+        .category-divider { border: 0; height: 1px; background: #eee; margin-bottom: 25px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; }
+        .product-card { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+        .product-card a { text-decoration: none; color: inherit; display: block; padding: 15px; }
+        .product-card img { max-width: 100%; height: 200px; object-fit: cover; }
+        .product-card h3 { margin: 10px 0 5px; font-size: 1.1em; color: #2c3e50; }
+        .product-card .price { color: #e74c3c; font-weight: bold; }
+    </style>
+{% endblock %}
+
